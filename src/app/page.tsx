@@ -1,65 +1,87 @@
-import Image from "next/image";
+import { NoiseOverlay, ConstellationCanvas, VignetteOverlay } from '@/components/background';
+import { VisionInput } from '@/components/VisionInput';
+import { LiquidCTA } from '@/components/LiquidCTA';
+import { SanghaBar } from '@/components/SanghaBar';
+import { HeroInteractionLayer } from '@/components/HeroInteractionLayer';
+import { FeaturesSection } from '@/components/features/FeaturesSection';
+import { VisionQuestDemo } from '@/components/demo/VisionQuestDemo';
+import { PricingSection } from '@/components/pricing/PricingSection';
+import { Footer } from '@/components/footer/Footer';
+import { ScrollProvider } from '@/context/ScrollContext';
+import { SushumnaSpine } from '@/components/layout/SushumnaSpine';
+import { MayaSection } from '@/components/maya/MayaSection';
+import { Navbar } from '@/components/navigation/Navbar';
+import { ImmersionController } from '@/components/navigation/ImmersionController';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <ScrollProvider>
+      <div className="relative min-h-screen w-full overflow-hidden bg-slate-950">
+        {/* The Adaptive Chameleon Navbar */}
+        <Navbar />
+
+        {/* The Reality Switch (Immersion Controller) */}
+        <ImmersionController />
+
+        {/* The Sushumna Spine (z-0, behind everything) */}
+        <SushumnaSpine />
+
+        {/* Layer 1: The Deepest Dark (Substrate) */}
+        <NoiseOverlay />
+
+        {/* Layers 2 & 3: Constellation Engine + Interactive Force Field */}
+        <ConstellationCanvas />
+
+        {/* Layer 4: The Vignette (Focus Lens) */}
+        <VignetteOverlay />
+
+        {/* Hero Section Container - Managed by Interaction Layer */}
+        <HeroInteractionLayer>
+          <div className="relative z-20 min-h-screen flex items-center justify-center pb-48">
+            <div className="relative z-10 text-center space-y-8 w-full">
+              <h1 className="text-6xl font-bold bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
+                🧿 Chitranetra
+              </h1>
+              <p className="text-xl text-white/80 max-w-2xl mx-auto px-6">
+                The Third Eye of YouTube Analytics - AI-powered content analysis and script generation platform
+              </p>
+
+              {/* Step 4: The Prism Input (The Immediate Hook) */}
+              <VisionInput />
+
+              {/* Alternative Path Divider */}
+              <div className="flex items-center gap-4 max-w-md mx-auto px-6">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                <span className="text-sm text-slate-400 uppercase tracking-wider">or</span>
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+              </div>
+
+              {/* Step 5: The Liquid Metal CTA (The Gateway) */}
+              <LiquidCTA>
+                ✨ Explore Platform
+              </LiquidCTA>
+            </div>
+          </div>
+
+          {/* Step 6: The Sangha (The Trust Stack) */}
+          <SanghaBar />
+        </HeroInteractionLayer>
+
+        {/* NEW: The Maya (The Glitch Field) */}
+        <MayaSection />
+
+        {/* Step 8: The Three Powers (Features Section) */}
+        <FeaturesSection />
+
+        {/* Step 9: The Vision Quest (Interactive Demo) */}
+        <VisionQuestDemo />
+
+        {/* Step 10: The Shakti Cores (Pricing) */}
+        <PricingSection />
+
+        {/* Step 11: The Legacy (Footer) */}
+        <Footer />
+      </div>
+    </ScrollProvider>
   );
 }
